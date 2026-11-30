@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Storm Center Form</title>
+
+    <link rel="stylesheet" href="styles/form.css">
+</head>
+
+<body>
+
+    <main>
+
+        <h1>Storm Center Form</h1>
+
+        <form method="get" action="thanks.html">
+
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <label for="fullname">
+                    Full Name*
+                </label>
+
+                <input type="text" id="fullname" name="fullname" required>
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input type="email" id="email" name="email" placeholder="someone@email.com">
+
+                <label for="phone">
+                    Phone*
+                </label>
+
+                <input type="tel" id="phone" name="phone" placeholder="1235551234" required>
+
+                <label for="zipcode">
+                    Zip Code*
+                </label>
+
+                <input type="text" id="zipcode" name="zipcode" required>
+
+            </fieldset>
+
+            <fieldset>
+                <legend>Storm Information</legend>
+
+                <label for="stormdate">
+                    Storm Date
+                </label>
+
+                <input type="date" id="stormdate" name="stormdate">
+
+                <label for="stormtype">
+                    Storm Type
+                </label>
+
+                <input type="text" id="stormtype" name="stormtype">
+
+                <label for="severity">
+                    Storm Severity
+                </label>
+
+                <div class="slider-container">
+                    <span>1</span>
+
+                    <input type="range" id="severity" name="severity" min="1" max="10" value="5">
+
+                    <span>10</span>
+                </div>
+
+                <label for="region">
+                    Storm Region
+                </label>
+
+                <select id="region" name="region">
+                    <option value="">Select Region...</option>
+                    <option value="north">North</option>
+                    <option value="south">South</option>
+                    <option value="east">East</option>
+                    <option value="west">West</option>
+                </select>
+
+                <div class="radio-group">
+
+                    <p>Are You in Danger?</p>
+
+                    <label>
+                        <input type="radio" name="danger" value="yes">
+                        Yes
+                    </label>
+
+                    <label>
+                        <input type="radio" name="danger" value="maybe">
+                        Maybe
+                    </label>
+
+                    <label>
+                        <input type="radio" name="danger" value="no">
+                        No
+                    </label>
+
+                </div>
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>Additional Information</legend>
+
+                <label for="comments">
+                    Additional Comments
+                </label>
+
+                <textarea id="comments" name="comments" rows="6"></textarea>
+
+            </fieldset>
+
+            <input type="submit" value="Send My Storm Report">
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>

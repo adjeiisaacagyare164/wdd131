@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Review</title>
+
+    <meta name="description" content="Share your experience by completing this product review form.">
+    <meta name="author" content="Isaac Agyare Adjei">
+
+    <link rel="stylesheet" href="styles/form.css">
+    <script src="scripts/form.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Product Review</h1>
+        <p>Share your experience with us.</p>
+    </header>
+
+    <main>
+        <form method="get" action="review.html" class="review-form">
+
+            <!-- Product Details -->
+            <fieldset class="form-section">
+                <legend>Product Details</legend>
+
+                <div class="form-group">
+                    <label for="productName">
+                        Product Name <span class="required">*</span>
+                    </label>
+
+                    <select id="productName" name="productName" required>
+                        <option value="" selected disabled>
+                            Select a product...
+                        </option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <!-- Overall Rating -->
+            <fieldset class="form-section">
+                <legend>
+                    Overall Rating <span class="required">*</span>
+                </legend>
+
+                <p class="field-hint">Select your rating from 1 to 5 stars.</p>
+
+                <div class="stars">
+
+                    <input type="radio" id="star1" name="rating" value="1" required>
+                    <label for="star1">
+                        <span class="star-symbol" aria-hidden="true">★</span>
+                        <span>1 Star</span>
+                    </label>
+
+                    <input type="radio" id="star2" name="rating" value="2" required>
+                    <label for="star2">
+                        <span class="star-symbol" aria-hidden="true">★★</span>
+                        <span>2 Stars</span>
+                    </label>
+
+                    <input type="radio" id="star3" name="rating" value="3" required>
+                    <label for="star3">
+                        <span class="star-symbol" aria-hidden="true">★★★</span>
+                        <span>3 Stars</span>
+                    </label>
+
+                    <input type="radio" id="star4" name="rating" value="4" required>
+                    <label for="star4">
+                        <span class="star-symbol" aria-hidden="true">★★★★</span>
+                        <span>4 Stars</span>
+                    </label>
+
+                    <input type="radio" id="star5" name="rating" value="5" required>
+                    <label for="star5">
+                        <span class="star-symbol" aria-hidden="true">★★★★★</span>
+                        <span>5 Stars</span>
+                    </label>
+
+                </div>
+            </fieldset>
+
+            <!-- Installation Date -->
+            <fieldset class="form-section">
+                <legend>Installation Date</legend>
+
+                <div class="form-group">
+                    <label for="installDate">
+                        Date of Installation <span class="required">*</span>
+                    </label>
+
+                    <input type="date" id="installDate" name="installDate" required>
+                </div>
+            </fieldset>
+
+            <!-- Useful Features -->
+            <fieldset class="form-section">
+                <legend>Useful Features</legend>
+
+                <p class="field-hint">Check all the features you found useful.</p>
+
+                <div class="features-grid">
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="durability" name="features" value="Durability">
+                        <span>Durability</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="ease" name="features" value="Ease of Use">
+                        <span>Ease of Use</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="performance" name="features" value="Performance">
+                        <span>Performance</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="design" name="features" value="Design">
+                        <span>Design</span>
+                    </label>
+
+                </div>
+            </fieldset>
+
+            <!-- Additional Information -->
+            <fieldset class="form-section">
+                <legend>Additional Information</legend>
+
+                <div class="form-group">
+                    <label for="reviewText">
+                        Written Review <span class="optional">(Optional)</span>
+                    </label>
+
+                    <textarea id="reviewText" name="reviewText" rows="5"
+                        placeholder="Share your thoughts about this product..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="userName">
+                        User Name <span class="optional">(Optional)</span>
+                    </label>
+
+                    <input type="text" id="userName" name="userName" autocomplete="nickname"
+                        placeholder="Enter your name">
+                </div>
+            </fieldset>
+
+            <button type="submit" class="submit-button">
+                Post Review
+            </button>
+
+        </form>
+    </main>
+
+    <footer>
+        <p>
+            &copy; <span id="currentyear"></span>
+            Isaac Agyare Adjei | Ghana
+        </p>
+
+        <p id="lastModified"></p>
+    </footer>
+
+</body>
+
+</html>
