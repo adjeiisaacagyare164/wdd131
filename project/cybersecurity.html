@@ -3,280 +3,137 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Cybersecurity & Networking | Tech Skills Hub</title>
-
+    <title>Cybersecurity &amp; Networking | Tech Skills Hub</title>
     <meta name="description"
         content="Explore cybersecurity, networking, cloud security, ethical hacking, and professional security learning resources.">
-
     <meta name="author" content="Isaac Agyare Adjei">
-
     <link rel="stylesheet" href="styles/project.css">
-
     <script src="scripts/theme.js" defer></script>
-
     <script src="scripts/cybersecurity.js" defer></script>
-
 </head>
 
-<body>
+<body id="top">
 
     <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo-container">
+                <img src="images/icon.svg" alt="Tech Skills Hub Logo" class="logo">
+                <span class="site-title">Tech Skills Hub</span>
+            </a>
 
-        <div class="logo-container">
+            <nav aria-label="Primary Navigation">
+                <ul class="navigation" id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="programming.html">Programming</a></li>
+                    <li><a href="certifications.html">Certifications</a></li>
+                    <li><a href="cybersecurity.html" class="active">Cybersecurity</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                </ul>
+            </nav>
 
-            <img src="images/icon.svg" alt="Tech Skills Hub Logo" class="logo">
-
-            <h1>Tech Skills Hub</h1>
-
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle Theme">
+                    🌙
+                </button>
+                <a href="contact.html" class="btn-header">Contact Us</a>
+                <button id="menu" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+            </div>
         </div>
-
-        <nav>
-
-            <ul class="navigation">
-
-                <li>
-                    <a href="index.html">Home</a>
-                </li>
-
-                <li>
-                    <a href="programming.html">
-                        Programming
-                    </a>
-                </li>
-
-                <li>
-                    <a href="certifications.html">
-                        Certifications
-                    </a>
-                </li>
-
-                <li>
-                    <a href="cybersecurity.html" class="active">
-                        Cybersecurity
-                    </a>
-                </li>
-
-                <li>
-                    <a href="index.html#about">
-                        About
-                    </a>
-                </li>
-
-            </ul>
-
-        </nav>
-
-        <button id="theme-toggle" aria-label="Toggle dark mode">
-
-            🌙
-
-        </button>
-
     </header>
 
     <main>
-
         <section class="hero">
-
-            <div>
-
-                <img src="images/cybersecurity.webp"
-                    alt="Cybersecurity professional monitoring digital security systems" loading="lazy">
-
-            </div>
-
-            <div>
-
-                <h2>
-                    Cybersecurity & Networking
-                </h2>
-
-                <p>
-                    Learn how to protect systems, secure networks,
-                    identify threats, and build the skills needed for
-                    modern cybersecurity and networking careers.
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a href="#roadmap" class="btn-primary">
-
-                        Career Roadmap
-
-                    </a>
-
-                    <a href="#platforms" class="btn-secondary">
-
-                        Learning Platforms
-
-                    </a>
-
+            <img src="images/cybersecurity.webp" alt="Cybersecurity professional monitoring digital security systems"
+                class="hero-bg">
+            <div class="hero-overlay">
+                <div class="hero-content">
+                    <h1>Cybersecurity &amp; Networking</h1>
+                    <p>
+                        Learn how to protect systems, secure networks, identify threats, and
+                        build the skills needed for modern cybersecurity and networking careers.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#roadmap" class="btn-primary">Career Roadmap</a>
+                        <a href="#platforms" class="btn-secondary">Learning Platforms</a>
+                    </div>
                 </div>
-
             </div>
-
         </section>
 
-        <section id="roadmap">
-
+        <section id="roadmap" class="section-container">
             <h2>Cybersecurity Career Roadmap</h2>
-
             <div class="card">
-
-                <h3>
-                    Become a Cybersecurity Analyst
-                </h3>
-
+                <h3>Become a Cybersecurity Analyst</h3>
                 <p>
-
-                    Computer Fundamentals
-                    →
-
-                    Networking
-                    →
-
-                    Linux
-                    →
-
-                    Security Fundamentals
-                    →
-
-                    Ethical Hacking
-                    →
-
-                    Security Operations
-                    →
-
-                    Incident Response
-                    →
-
-                    Professional Certifications
-
+                    Computer Fundamentals &rarr; Networking &rarr; Linux &rarr;
+                    Security Fundamentals &rarr; Ethical Hacking &rarr; Security Operations &rarr;
+                    Incident Response &rarr; Professional Certifications
                 </p>
-
             </div>
-
         </section>
 
-        <section>
-
-            <h2>
-                Skills to Learn
-            </h2>
-
-            <div class="card-grid">
-
+        <section class="section-container">
+            <h2>Skills to Learn</h2>
+            <div class="card-grid three-col">
                 <article class="card">
-
-                    <h3>
-                        Networking
-                    </h3>
-
+                    <h3>Networking</h3>
                     <p>
-                        Understand routers, switches,
-                        IP addressing, protocols,
-                        and network security.
+                        Understand routers, switches, IP addressing, protocols, and
+                        network security fundamentals.
                     </p>
-
                 </article>
 
                 <article class="card">
-
-                    <h3>
-                        Linux
-                    </h3>
-
+                    <h3>Linux</h3>
                     <p>
-                        Build operating system skills
-                        required by cybersecurity
-                        professionals.
+                        Build command-line and operating system skills required by
+                        cybersecurity professionals.
                     </p>
-
                 </article>
 
                 <article class="card">
-
-                    <h3>
-                        Cloud Security
-                    </h3>
-
+                    <h3>Cloud Security</h3>
                     <p>
-                        Learn how modern organizations
-                        secure cloud infrastructure.
+                        Learn how modern organizations secure cloud infrastructure,
+                        identities, and workloads.
                     </p>
-
                 </article>
-
             </div>
-
         </section>
 
-        <section>
-
-            <h2>
-                Search Cybersecurity Resources
-            </h2>
-
-            <input type="search" id="search" placeholder="Search platforms...">
-
+        <section class="section-container">
+            <h2>Search Cybersecurity Resources</h2>
+            <label for="search">Filter by keyword or platform name</label>
+            <input type="search" id="search" placeholder="Search platforms (e.g., Networking, Linux, Cloud)...">
         </section>
 
-        <section id="platforms">
-
-            <h2>
-                Recommended Platforms
-            </h2>
-
-            <div id="resource-container" class="resource-grid">
-
-            </div>
-
+        <section id="platforms" class="section-container">
+            <h2>Recommended Platforms</h2>
+            <div id="resource-container" class="resource-grid"></div>
         </section>
 
-        <section>
-
-            <h2>
-                Beginner Advice
-            </h2>
-
+        <section class="section-container">
+            <h2>Beginner Advice</h2>
             <div class="card">
-
                 <p>
-                    Start by learning networking and
-                    operating system fundamentals before
-                    jumping into advanced ethical hacking
-                    topics. Strong foundations make it
-                    easier to understand how attacks,
-                    defenses, and security systems work.
+                    Start by learning networking and operating system fundamentals before
+                    jumping into advanced ethical hacking topics. Strong foundations make it
+                    easier to understand how attacks, defenses, and security systems work.
                 </p>
-
             </div>
-
         </section>
-
     </main>
 
     <footer>
-
-
-        <p>
-            Learn | Grow | Succeed
-        </p>
-
-        <p>
-            © 2026 Tech Skills Hub |
-            Isaac Agyare Adjei
-        </p>
-
-        <a href="#top" class="back-to-top">
-
-            Back to Top
-
-        </a>
-
+        <div class="footer-inner">
+            <p class="footer-copy">&copy; 2026 Tech Skills Hub | Isaac Agyare Adjei</p>
+            <p class="footer-motto">Learn | Build | Grow | Succeed</p>
+            <div class="footer-actions">
+                <a href="references.html" class="footer-ref-link">References</a>
+                <a href="#top" class="back-to-top">Back to Top</a>
+            </div>
+        </div>
     </footer>
 
 </body>

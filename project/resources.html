@@ -5,70 +5,74 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resources | Tech Skills Hub</title>
-
     <meta name="description" content="Explore free programming, certification, and cybersecurity learning resources.">
-
+    <meta name="author" content="Isaac Agyare Adjei">
     <link rel="stylesheet" href="styles/project.css">
-
     <script src="scripts/resources.js" defer></script>
     <script src="scripts/theme.js" defer></script>
 </head>
 
-<body>
+<body id="top">
 
     <header>
-        <div class="logo-container">
+        <div class="header-inner">
+            <a href="index.html" class="logo-container">
+                <img src="images/icon.svg" alt="Tech Skills Hub Logo" class="logo">
+                <span class="site-title">Tech Skills Hub</span>
+            </a>
 
-            <img src="images/icon.svg" alt="Tech Skills Hub Logo" class="logo">
+            <nav aria-label="Primary Navigation">
+                <ul class="navigation" id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="resources.html" class="active">Resources</a></li>
+                    <li><a href="certifications.html">Certifications</a></li>
+                    <li><a href="cybersecurity.html">Cybersecurity</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                </ul>
+            </nav>
 
-            <h1>Tech Skills Hub</h1>
-
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle Theme">
+                    🌙
+                </button>
+                <a href="contact.html" class="btn-header">Contact Us</a>
+                <button id="menu" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+            </div>
         </div>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="resources.html" class="active">Resources</a>
-            <a href="certifications.html">Certifications</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-
-        <button id="theme-toggle">🌙</button>
     </header>
 
     <main>
-
         <section class="page-banner">
-            <h2>Learning Resources</h2>
-
-            <p>
-                Discover trusted platforms that can help
-                you develop practical technology skills.
-            </p>
+            <div class="section-container">
+                <h2>Learning Resources</h2>
+                <p>
+                    Discover trusted platforms that can help you develop practical
+                    technology skills across coding, certifications, and security.
+                </p>
+            </div>
         </section>
 
-        <section class="filters">
+        <section class="section-container">
+            <div class="filters" role="group" aria-label="Filter resources by category">
+                <button type="button" id="all" class="filter-btn active">All</button>
+                <button type="button" id="programming" class="filter-btn">Programming</button>
+                <button type="button" id="certifications" class="filter-btn">Courses &amp; Certifications</button>
+                <button type="button" id="cybersecurity" class="filter-btn">Cybersecurity &amp; Networking</button>
+            </div>
 
-            <button id="all">All</button>
-            <button id="programming">Programming</button>
-            <button id="certifications">Courses & Certifications</button>
-            <button id="cybersecurity">Cybersecurity & Networking</button>
-
+            <div id="resource-container" class="resource-grid"></div>
         </section>
-
-        <section id="resource-container" class="resource-grid">
-        </section>
-
     </main>
 
     <footer>
-
-        <a href="references.html">References</a>
-
-        <p>
-            © 2026 Tech Skills Hub |
-            Isaac Agyare Adjei
-        </p>
-
+        <div class="footer-inner">
+            <p class="footer-copy">&copy; 2026 Tech Skills Hub | Isaac Agyare Adjei</p>
+            <p class="footer-motto">Learn | Build | Grow | Succeed</p>
+            <div class="footer-actions">
+                <a href="references.html" class="footer-ref-link">References</a>
+                <a href="#top" class="back-to-top">Back to Top</a>
+            </div>
+        </div>
     </footer>
 
 </body>

@@ -1,0 +1,98 @@
+const resources = [
+    {
+        name: "Cisco Networking Academy",
+        category: "Networking",
+        certificate: "Free Certificates",
+        website: "https://www.netacad.com/",
+        description: "Networking, cybersecurity, Linux and Python training."
+    },
+    {
+        name: "Fortinet Training Institute",
+        category: "Cybersecurity",
+        certificate: "Available",
+        website: "https://training.fortinet.com/",
+        description: "Network security and cybersecurity fundamentals."
+    },
+    {
+        name: "Palo Alto Networks Academy",
+        category: "Cybersecurity",
+        certificate: "Available",
+        website: "https://www.paloaltonetworks.com/",
+        description: "Security operations and cloud security training."
+    },
+    {
+        name: "Cybrary",
+        category: "Cybersecurity",
+        certificate: "Subscription Based",
+        website: "https://www.cybrary.it/",
+        description: "Ethical hacking and security career training."
+    },
+    {
+        name: "AWS Skill Builder",
+        category: "Cloud Security",
+        certificate: "Digital Badges",
+        website: "https://skillbuilder.aws/",
+        description: "AWS cloud and cloud security learning."
+    },
+    {
+        name: "Google Cloud Skills Boost",
+        category: "Cloud Security",
+        certificate: "Skill Badges",
+        website: "https://www.cloudskillsboost.google/",
+        description: "Google Cloud labs and security training."
+    }
+];
+
+const container = document.querySelector("#resource-container");
+const search = document.querySelector("#search");
+
+function displayResources(resourceList) {
+    if (!container) {
+        return;
+    }
+
+    container.innerHTML = "";
+
+    if (resourceList.length === 0) {
+        container.innerHTML = `<p>No cybersecurity resources match your search.</p>`;
+        return;
+    }
+
+    resourceList.forEach(resource => {
+        const card = document.createElement("article");
+        card.classList.add("resource-card");
+
+        card.innerHTML = `
+            <h3>${resource.name}</h3>
+            <p>${resource.description}</p>
+            <p><strong>Category:</strong> ${resource.category}</p>
+            <span class="badge">${resource.certificate}</span>
+            <a
+                href="${resource.website}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card-link"
+            >
+                Visit Platform &rarr;
+            </a>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+displayResources(resources);
+
+if (search) {
+    search.addEventListener("input", () => {
+        const query = search.value.trim().toLowerCase();
+
+        const filtered = resources.filter(resource =>
+            resource.name.toLowerCase().includes(query) ||
+            resource.category.toLowerCase().includes(query) ||
+            resource.description.toLowerCase().includes(query)
+        );
+
+        displayResources(filtered);
+    });
+}
