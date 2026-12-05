@@ -27,7 +27,7 @@
                     <li><a href="resources.html" class="active">Resources</a></li>
                     <li><a href="certifications.html">Certifications</a></li>
                     <li><a href="cybersecurity.html">Cybersecurity</a></li>
-                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="about.html">About</a></li>
                 </ul>
             </nav>
 
@@ -44,7 +44,7 @@
     <main>
         <section class="page-banner">
             <div class="section-container">
-                <h2>Learning Resources</h2>
+                <h1>Learning Resources</h1>
                 <p>
                     Discover trusted platforms that can help you develop practical
                     technology skills across coding, certifications, and security.
@@ -54,10 +54,12 @@
 
         <section class="section-container">
             <div class="filters" role="group" aria-label="Filter resources by category">
-                <button type="button" id="all" class="filter-btn active">All</button>
-                <button type="button" id="programming" class="filter-btn">Programming</button>
-                <button type="button" id="certifications" class="filter-btn">Courses &amp; Certifications</button>
-                <button type="button" id="cybersecurity" class="filter-btn">Cybersecurity &amp; Networking</button>
+                <button type="button" id="all" class="filter-btn active" aria-pressed="true">All</button>
+                <button type="button" id="programming" class="filter-btn" aria-pressed="false">Programming</button>
+                <button type="button" id="certifications" class="filter-btn" aria-pressed="false">Courses &amp;
+                    Certifications</button>
+                <button type="button" id="cybersecurity" class="filter-btn" aria-pressed="false">Cybersecurity &amp;
+                    Networking</button>
             </div>
 
             <div id="resource-container" class="resource-grid"></div>

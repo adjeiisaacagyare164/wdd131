@@ -1,11 +1,15 @@
+/* =========================================================
+   TECH SKILLS HUB — FINAL ACCESSIBLE STYLESHEET (styles/project.css)
+   ========================================================= */
+
 :root {
     --navy-dark: #071E36;
     --navy: #0B2C4D;
     --navy-light: #163E68;
-    --emerald: #10B981;
-    --emerald-hover: #059669;
+    --emerald: #047857;
+    --emerald-hover: #065F46;
     --cyan: #14B8A6;
-    --cyan-hover: #0D9488;
+    --cyan-hover: #0F766E;
     --required-red: #DC2626;
     --bg: #F8FAFC;
     --surface: #FFFFFF;
@@ -157,7 +161,7 @@ header {
 }
 
 .navigation a.active {
-    border-left: 3px solid var(--emerald);
+    border-left: 3px solid #10B981;
 }
 
 .header-actions {
@@ -189,7 +193,7 @@ header {
 .btn-header {
     display: none;
     background-color: var(--emerald);
-    color: var(--navy-dark);
+    color: var(--white);
     text-decoration: none;
     font-weight: 700;
     font-size: 0.9rem;
@@ -318,7 +322,7 @@ header {
 
 .btn-primary {
     background-color: var(--emerald);
-    color: var(--navy-dark);
+    color: var(--white);
 }
 
 .btn-primary:hover {
@@ -374,6 +378,41 @@ header {
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
+.resource-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.6rem;
+}
+
+.card-header h3 {
+    margin-bottom: 0;
+}
+
+.card-icon {
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.checklist {
+    padding-left: 1.25rem;
+    color: var(--text-muted);
+}
+
+.checklist li {
+    margin-bottom: 0.45rem;
+}
+
 .card:hover,
 .resource-card:hover {
     transform: translateY(-2px);
@@ -397,6 +436,11 @@ header {
     text-decoration: none;
 }
 
+.resource-card .card-link {
+    margin-top: auto;
+    padding-top: 0.85rem;
+}
+
 .card-link:hover,
 .resource-link:hover {
     text-decoration: underline;
@@ -404,9 +448,9 @@ header {
 
 .badge {
     display: inline-block;
-    background-color: rgba(16, 185, 129, 0.15);
-    color: var(--emerald-hover);
-    border: 1px solid rgba(16, 185, 129, 0.35);
+    background-color: rgba(4, 120, 87, 0.12);
+    color: var(--emerald);
+    border: 1px solid rgba(4, 120, 87, 0.35);
     padding: 0.25rem 0.65rem;
     border-radius: 999px;
     font-size: 0.8rem;
@@ -532,6 +576,10 @@ textarea:focus {
     border-color: var(--cyan);
 }
 
+.search-box {
+    margin-bottom: 1.25rem;
+}
+
 #search {
     max-width: 600px;
     margin-top: 0.25rem;
@@ -540,7 +588,7 @@ textarea:focus {
 
 form button[type="submit"] {
     background-color: var(--emerald);
-    color: var(--navy-dark);
+    color: var(--white);
     border: none;
     padding: 0.8rem 1.5rem;
     border-radius: 8px;
@@ -587,7 +635,7 @@ footer {
 }
 
 .footer-motto {
-    color: var(--emerald);
+    color: #34D399;
     font-weight: 600;
 }
 
@@ -609,7 +657,7 @@ footer {
 
 .footer-ref-link:hover,
 .back-to-top:hover {
-    color: var(--cyan);
+    color: #2DD4BF;
     text-decoration: underline;
 }
 
@@ -629,22 +677,35 @@ footer {
     color: #F8FAFC;
 }
 
+.dark-mode .card-icon {
+    color: #2DD4BF;
+}
+
+.dark-mode .checklist {
+    color: #CBD5E1;
+}
+
 .dark-mode .card-link,
 .dark-mode .resource-link,
 .dark-mode .ref-list a {
-    color: var(--cyan);
+    color: #2DD4BF;
 }
 
 .dark-mode .badge {
-    background-color: rgba(20, 184, 166, 0.16);
-    color: var(--cyan);
-    border-color: rgba(20, 184, 166, 0.35);
+    background-color: rgba(45, 212, 191, 0.16);
+    color: #2DD4BF;
+    border-color: rgba(45, 212, 191, 0.35);
 }
 
 .dark-mode .filter-btn {
     background-color: #132238;
     color: #F1F5F9;
     border-color: #233858;
+}
+
+.dark-mode .filter-btn:hover {
+    border-color: var(--cyan);
+    color: #2DD4BF;
 }
 
 .dark-mode .filter-btn.active {
@@ -685,7 +746,7 @@ footer {
 
     .navigation a.active {
         border-left: none;
-        border-bottom: 2px solid var(--emerald);
+        border-bottom: 2px solid #10B981;
     }
 
     .btn-header {

@@ -38,4 +38,12 @@ if (menuButton && navMenu) {
         menuButton.classList.toggle("open", isOpen);
         menuButton.setAttribute("aria-expanded", String(isOpen));
     });
+
+    navMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navMenu.classList.remove("open");
+            menuButton.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+        });
+    });
 }

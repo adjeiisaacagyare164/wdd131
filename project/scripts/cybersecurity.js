@@ -17,7 +17,7 @@ const resources = [
         name: "Palo Alto Networks Academy",
         category: "Cybersecurity",
         certificate: "Available",
-        website: "https://www.paloaltonetworks.com/",
+        website: "https://www.paloaltonetworks.com/services/education/academy",
         description: "Security operations and cloud security training."
     },
     {
@@ -90,6 +90,7 @@ if (search) {
         const filtered = resources.filter(resource =>
             resource.name.toLowerCase().includes(query) ||
             resource.category.toLowerCase().includes(query) ||
+            resource.certificate.toLowerCase().includes(query) ||
             resource.description.toLowerCase().includes(query)
         );
 
