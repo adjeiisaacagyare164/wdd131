@@ -170,7 +170,7 @@ header {
     gap: 0.5rem;
 }
 
-.icon-btn {
+.icon-action {
     background: rgba(255, 255, 255, 0.1);
     color: var(--white);
     border: 1px solid rgba(255, 255, 255, 0.18);
@@ -186,11 +186,11 @@ header {
     transition: background-color 0.2s ease;
 }
 
-.icon-btn:hover {
+.icon-action:hover {
     background: rgba(255, 255, 255, 0.2);
 }
 
-.btn-header {
+.header-cta {
     display: none;
     background-color: var(--emerald);
     color: var(--white);
@@ -202,7 +202,7 @@ header {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-header:hover {
+.header-cta:hover {
     background-color: var(--emerald-hover);
     color: var(--white);
 }
@@ -307,12 +307,12 @@ header {
 }
 
 /* ---------- BUTTONS ---------- */
-.btn-primary,
-.btn-secondary,
-.btn-cyan,
-.btn-outline-light {
+.cta-primary,
+.cta-secondary,
+.cta-accent,
+.cta-outline {
     display: inline-block;
-    padding: 0.7rem 1.35rem;
+    padding: 0.75rem 1.35rem;
     border-radius: 8px;
     font-weight: 700;
     font-size: 0.95rem;
@@ -320,55 +320,55 @@ header {
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-primary {
+.cta-primary {
     background-color: var(--emerald);
     color: var(--white);
 }
 
-.btn-primary:hover {
+.cta-primary:hover {
     background-color: var(--emerald-hover);
     color: var(--white);
 }
 
-.btn-secondary {
+.cta-secondary {
     background-color: rgba(255, 255, 255, 0.12);
     color: var(--white);
     border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
-.btn-secondary:hover {
+.cta-secondary:hover {
     background-color: rgba(255, 255, 255, 0.22);
 }
 
-.btn-cyan {
+.cta-accent {
     background-color: var(--cyan);
     color: var(--navy-dark);
 }
 
-.btn-cyan:hover {
+.cta-accent:hover {
     background-color: var(--cyan-hover);
     color: var(--white);
 }
 
-.btn-outline-light {
+.cta-outline {
     background-color: transparent;
     color: var(--white);
     border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
-.btn-outline-light:hover {
+.cta-outline:hover {
     background-color: rgba(255, 255, 255, 0.14);
 }
 
 /* ---------- CARDS, GRIDS & BADGES ---------- */
-.card-grid,
+.skill-grid,
 .resource-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.25rem;
 }
 
-.card,
+.skill-card,
 .resource-card {
     background-color: var(--surface);
     border: 1px solid var(--border);
@@ -384,18 +384,18 @@ header {
     align-items: flex-start;
 }
 
-.card-header {
+.skill-card-head {
     display: flex;
     align-items: center;
     gap: 0.65rem;
     margin-bottom: 0.6rem;
 }
 
-.card-header h3 {
+.skill-card-head h3 {
     margin-bottom: 0;
 }
 
-.card-icon {
+.skill-card-icon {
     color: var(--navy);
     font-weight: 800;
     font-size: 1.2rem;
@@ -413,40 +413,41 @@ header {
     margin-bottom: 0.45rem;
 }
 
-.card:hover,
+.skill-card:hover,
 .resource-card:hover {
     transform: translateY(-2px);
     border-color: var(--cyan);
 }
 
-.card ul {
+.skill-card ul {
     padding-left: 1.25rem;
 }
 
-.card li {
+.skill-card li {
     margin-bottom: 0.45rem;
 }
 
-.card-link,
+.skill-link,
 .resource-link {
     display: inline-block;
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
+    padding: 0.35rem 0;
     color: var(--cyan-hover);
     font-weight: 700;
     text-decoration: none;
 }
 
-.resource-card .card-link {
+.resource-card .skill-link {
     margin-top: auto;
     padding-top: 0.85rem;
 }
 
-.card-link:hover,
+.skill-link:hover,
 .resource-link:hover {
     text-decoration: underline;
 }
 
-.badge {
+.cert-tag {
     display: inline-block;
     background-color: rgba(4, 120, 87, 0.12);
     color: var(--emerald);
@@ -486,7 +487,7 @@ header {
     margin-bottom: 1.75rem;
 }
 
-.filter-btn {
+.filter-chip {
     background-color: var(--surface);
     color: var(--navy-dark);
     border: 1px solid var(--border);
@@ -498,12 +499,12 @@ header {
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.filter-btn:hover {
+.filter-chip:hover {
     border-color: var(--cyan);
     color: var(--navy);
 }
 
-.filter-btn.active {
+.filter-chip.active {
     background-color: var(--navy);
     color: var(--white);
     border-color: var(--navy);
@@ -677,7 +678,7 @@ footer {
     color: #F8FAFC;
 }
 
-.dark-mode .card-icon {
+.dark-mode .skill-card-icon {
     color: #2DD4BF;
 }
 
@@ -685,30 +686,30 @@ footer {
     color: #CBD5E1;
 }
 
-.dark-mode .card-link,
+.dark-mode .skill-link,
 .dark-mode .resource-link,
 .dark-mode .ref-list a {
     color: #2DD4BF;
 }
 
-.dark-mode .badge {
+.dark-mode .cert-tag {
     background-color: rgba(45, 212, 191, 0.16);
     color: #2DD4BF;
     border-color: rgba(45, 212, 191, 0.35);
 }
 
-.dark-mode .filter-btn {
+.dark-mode .filter-chip {
     background-color: #132238;
     color: #F1F5F9;
     border-color: #233858;
 }
 
-.dark-mode .filter-btn:hover {
+.dark-mode .filter-chip:hover {
     border-color: var(--cyan);
     color: #2DD4BF;
 }
 
-.dark-mode .filter-btn.active {
+.dark-mode .filter-chip.active {
     background-color: var(--cyan);
     color: var(--navy-dark);
     border-color: var(--cyan);
@@ -749,15 +750,15 @@ footer {
         border-bottom: 2px solid #10B981;
     }
 
-    .btn-header {
+    .header-cta {
         display: inline-block;
     }
 
-    .card-grid.two-col {
+    .skill-grid.two-col {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .card-grid.three-col,
+    .skill-grid.three-col,
     .resource-grid {
         grid-template-columns: repeat(3, 1fr);
     }

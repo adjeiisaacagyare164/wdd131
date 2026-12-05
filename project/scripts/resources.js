@@ -195,7 +195,7 @@ const resources = [
 
 const container = document.querySelector("#resource-container");
 const search = document.querySelector("#search");
-const filterButtons = document.querySelectorAll(".filter-btn");
+const filterButtons = document.querySelectorAll(".filter-chip");
 
 const categoryMap = {
     all: "All",
@@ -227,12 +227,12 @@ function displayResources(resourceList) {
             <p>${resource.description}</p>
             <p><strong>Category:</strong> ${resource.category}</p>
             <p><strong>Cost:</strong> ${resource.cost}</p>
-            <span class="badge">${resource.certificate}</span>
+            <span class="cert-tag">${resource.certificate}</span>
             <a
                 href="${resource.website}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="card-link"
+                class="skill-link"
             >
                 Visit Platform &rarr;
             </a>

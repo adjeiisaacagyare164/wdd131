@@ -70,7 +70,7 @@ function displayResources(resourceList) {
                 href="${resource.website}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="card-link"
+                class="skill-link"
             >
                 Visit Platform &rarr;
             </a>

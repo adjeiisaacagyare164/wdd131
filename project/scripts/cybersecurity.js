@@ -66,12 +66,12 @@ function displayResources(resourceList) {
             <h3>${resource.name}</h3>
             <p>${resource.description}</p>
             <p><strong>Category:</strong> ${resource.category}</p>
-            <span class="badge">${resource.certificate}</span>
+            <span class="cert-tag">${resource.certificate}</span>
             <a
                 href="${resource.website}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="card-link"
+                class="skill-link"
             >
                 Visit Platform &rarr;
             </a>
