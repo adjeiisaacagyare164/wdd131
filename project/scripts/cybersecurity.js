@@ -1,3 +1,4 @@
+// List of cybersecurity and networking platforms
 const resources = [
     {
         name: "Cisco Networking Academy",
@@ -43,22 +44,27 @@ const resources = [
     }
 ];
 
+// Select the card container and the search input
 const container = document.querySelector("#resource-container");
 const search = document.querySelector("#search");
 
+// Display a list of cybersecurity cards on the page
 function displayResources(resourceList) {
     if (!container) {
         return;
     }
 
+    // Clear old cards before showing new ones
     container.innerHTML = "";
 
+    // Show a message if no resources match
     if (resourceList.length === 0) {
-        container.innerHTML = `<p>No cybersecurity resources match your search.</p>`;
+        container.innerHTML = "<p>No cybersecurity resources match your search.</p>";
         return;
     }
 
-    resourceList.forEach(resource => {
+    // Create and add one card for each platform
+    resourceList.forEach(function (resource) {
         const card = document.createElement("article");
         card.classList.add("resource-card");
 
@@ -81,18 +87,27 @@ function displayResources(resourceList) {
     });
 }
 
+// Show all cybersecurity platforms when the page loads
 displayResources(resources);
 
+// Filter platforms as the user types in the search box
 if (search) {
-    search.addEventListener("input", () => {
+    search.addEventListener("input", function () {
         const query = search.value.trim().toLowerCase();
+        const filtered = [];
 
-        const filtered = resources.filter(resource =>
-            resource.name.toLowerCase().includes(query) ||
-            resource.category.toLowerCase().includes(query) ||
-            resource.certificate.toLowerCase().includes(query) ||
-            resource.description.toLowerCase().includes(query)
-        );
+        resources.forEach(function (resource) {
+            const text = (
+                resource.name + " " +
+                resource.category + " " +
+                resource.certificate + " " +
+                resource.description
+            ).toLowerCase();
+
+            if (text.includes(query)) {
+                filtered.push(resource);
+            }
+        });
 
         displayResources(filtered);
     });

@@ -1,3 +1,4 @@
+// Combined list of all learning resources across every category
 const resources = [
     {
         name: "freeCodeCamp",
@@ -142,83 +143,34 @@ const resources = [
         certificate: "Skill Badges",
         website: "https://www.cloudskillsboost.google/",
         description: "Google Cloud labs and security training."
-    }, {
-        name: "Microsoft Learn",
-        category: "Certification",
-        certificate: "Learning Achievements",
-        website: "https://learn.microsoft.com/",
-        description: "Official Microsoft training for Azure, AI, cloud, and development."
-    },
-    {
-        name: "IBM SkillsBuild",
-        category: "Certification",
-        certificate: "Digital Credentials",
-        website: "https://skillsbuild.org/",
-        description: "Technology and professional skills training."
-    },
-    {
-        name: "Saylor Academy",
-        category: "Certification",
-        certificate: "Free Certificates",
-        website: "https://www.saylor.org/",
-        description: "Free online courses and assessments."
-    },
-    {
-        name: "HP LIFE",
-        category: "Certification",
-        certificate: "Completion Certificates",
-        website: "https://www.life-global.org/",
-        description: "Entrepreneurship and digital skills courses."
-    },
-    {
-        name: "Google Skillshop",
-        category: "Certification",
-        certificate: "Google Certifications",
-        website: "https://skillshop.withgoogle.com/",
-        description: "Google Ads and Analytics certifications."
-    },
-    {
-        name: "HubSpot Academy",
-        category: "Certification",
-        certificate: "Free Certifications",
-        website: "https://academy.hubspot.com/",
-        description: "Marketing and SEO training."
-    },
-    {
-        name: "Kaggle Learn",
-        category: "Data Science",
-        certificate: "Completion Certificates",
-        website: "https://www.kaggle.com/learn",
-        description: "Machine learning and data science education."
     }
 ];
 
+// Select the resource grid and filter buttons from the page
 const container = document.querySelector("#resource-container");
-const search = document.querySelector("#search");
 const filterButtons = document.querySelectorAll(".filter-chip");
+const search = document.querySelector("#search");
 
-const categoryMap = {
-    all: "All",
-    programming: "Programming",
-    certifications: "Courses & Certifications",
-    cybersecurity: "Cybersecurity & Networking"
-};
+// Keep track of which category button is active
+let activeCategory = "All";
 
-let activeFilter = "all";
-
+// Display a list of resource cards inside the grid
 function displayResources(resourceList) {
     if (!container) {
         return;
     }
 
+    // Clear old cards before showing new ones
     container.innerHTML = "";
 
+    // Show a message if nothing matches
     if (resourceList.length === 0) {
-        container.innerHTML = "<p>No learning resources match your current filter or search.</p>";
+        container.innerHTML = "<p>No learning resources match your filter.</p>";
         return;
     }
 
-    resourceList.forEach(resource => {
+    // Create and add one card for each resource
+    resourceList.forEach(function (resource) {
         const card = document.createElement("article");
         card.classList.add("resource-card");
 
@@ -242,64 +194,70 @@ function displayResources(resourceList) {
     });
 }
 
-function applyFilters() {
-    const query = search ? search.value.trim().toLowerCase() : "";
-    const selectedCategory = categoryMap[activeFilter] || "All";
+// Filter resources by the selected category and optional search text
+function filterResources() {
+    let query = "";
+    if (search) {
+        query = search.value.trim().toLowerCase();
+    }
 
-    const filtered = resources.filter(resource => {
+    const filtered = [];
+
+    resources.forEach(function (resource) {
         const matchesCategory =
-            selectedCategory === "All" || resource.category === selectedCategory;
-        const matchesSearch =
-            query === "" ||
-            resource.name.toLowerCase().includes(query) ||
-            resource.category.toLowerCase().includes(query) ||
-            resource.cost.toLowerCase().includes(query) ||
-            resource.certificate.toLowerCase().includes(query) ||
-            resource.description.toLowerCase().includes(query);
+            activeCategory === "All" || resource.category === activeCategory;
 
-        return matchesCategory && matchesSearch;
+        const text = (
+            resource.name + " " +
+            resource.category + " " +
+            resource.cost + " " +
+            resource.certificate + " " +
+            resource.description
+        ).toLowerCase();
+
+        const matchesSearch = query === "" || text.includes(query);
+
+        if (matchesCategory && matchesSearch) {
+            filtered.push(resource);
+        }
     });
 
     displayResources(filtered);
 }
 
-filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        activeFilter = button.id;
+// Add a click event to each category filter button
+filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        // Match the button id to the resource category name
+        if (button.id === "programming") {
+            activeCategory = "Programming";
+        } else if (button.id === "certifications") {
+            activeCategory = "Courses & Certifications";
+        } else if (button.id === "cybersecurity") {
+            activeCategory = "Cybersecurity & Networking";
+        } else {
+            activeCategory = "All";
+        }
 
-        filterButtons.forEach(btn => {
-            const isActive = btn === button;
-            btn.classList.toggle("active", isActive);
-            btn.setAttribute("aria-pressed", String(isActive));
+        // Update the active styling on the buttons
+        filterButtons.forEach(function (btn) {
+            if (btn === button) {
+                btn.classList.add("active");
+                btn.setAttribute("aria-pressed", "true");
+            } else {
+                btn.classList.remove("active");
+                btn.setAttribute("aria-pressed", "false");
+            }
         });
 
-        applyFilters();
+        filterResources();
     });
 });
 
+// If a search box exists on the page, filter as the user types
 if (search) {
-    search.addEventListener("input", applyFilters);
+    search.addEventListener("input", filterResources);
 }
 
-applyFilters();
-
-
-filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        activeFilter = button.id;
-
-        filterButtons.forEach(btn => {
-            const isActive = btn === button;
-            btn.classList.toggle("active", isActive);
-            btn.setAttribute("aria-pressed", String(isActive));
-        });
-
-        applyFilters();
-    });
-});
-
-if (search) {
-    search.addEventListener("input", applyFilters);
-}
-
-applyFilters();
+// Show all resources when the page first loads
+displayResources(resources);

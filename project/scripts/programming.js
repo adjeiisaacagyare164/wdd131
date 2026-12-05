@@ -1,3 +1,4 @@
+// List of programming learning platforms
 const resources = [
     {
         name: "freeCodeCamp",
@@ -41,22 +42,27 @@ const resources = [
     }
 ];
 
+// Select the card container and the search input
 const container = document.querySelector("#resource-container");
 const search = document.querySelector("#search");
 
+// Display a list of resource cards on the page
 function displayResources(resourceList) {
     if (!container) {
         return;
     }
 
+    // Clear old cards before showing new ones
     container.innerHTML = "";
 
+    // Show a message if no resources match
     if (resourceList.length === 0) {
-        container.innerHTML = `<p>No programming resources match your search.</p>`;
+        container.innerHTML = "<p>No programming resources match your search.</p>";
         return;
     }
 
-    resourceList.forEach(resource => {
+    // Create and add one card for each resource
+    resourceList.forEach(function (resource) {
         const card = document.createElement("article");
         card.classList.add("resource-card");
 
@@ -80,18 +86,27 @@ function displayResources(resourceList) {
     });
 }
 
+// Show all programming resources when the page loads
 displayResources(resources);
 
+// Filter resources as the user types in the search box
 if (search) {
-    search.addEventListener("input", () => {
+    search.addEventListener("input", function () {
         const query = search.value.trim().toLowerCase();
+        const filtered = [];
 
-        const filtered = resources.filter(resource =>
-            resource.name.toLowerCase().includes(query) ||
-            resource.category.toLowerCase().includes(query) ||
-            resource.certificate.toLowerCase().includes(query) ||
-            resource.description.toLowerCase().includes(query)
-        );
+        resources.forEach(function (resource) {
+            const text = (
+                resource.name + " " +
+                resource.category + " " +
+                resource.certificate + " " +
+                resource.description
+            ).toLowerCase();
+
+            if (text.includes(query)) {
+                filtered.push(resource);
+            }
+        });
 
         displayResources(filtered);
     });
